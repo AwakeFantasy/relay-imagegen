@@ -26,7 +26,7 @@ Agent rules:
 - Keep setup to the GUI and generation to the CLI. Do not ask the user to edit JSON or expose relay implementation details during normal use.
 - Invoke the installed Skill's `scripts/relay_imagegen.py` directly for image generation and editing.
 - Before choosing a source, run `python $skill --list-sources`; it lists only source names, models, and enabled status.
-- Honor an explicit source or model request. Otherwise prefer Sunburst when edit precision matters and Flare for fast, high-quality everyday generation; use the first enabled source when no better fit is configured.
+- Honor an explicit source or model request. Otherwise prefer Sunburst when edit precision matters and Flare for fast, high-quality everyday generation; prefer a configured 2.6 source when suitable, and use the first enabled source when no better fit is configured.
 - Pass the selected source with `--source <name>`. Never expose keys or relay URLs in user-facing text.
 - Non-streaming requests may fail over in GUI order after transport, rate-limit, or 5xx failures. Do not retry ordinary 4xx errors.
 - Use streaming only when the user asks to see previews during generation. On a stream failure, report the uncertain outcome and do not automatically retry another source.
@@ -105,7 +105,8 @@ python $skill edit `
 - `--max-input-edge <pixels>`: Downscale edit inputs to fit this max edge. Also enables image preparation.
 - `--keep-prepared`: Keep prepared upload copies under `generated/relay_prepared/` for debugging.
 - `--name <slug>`: Use this base name when `--out` is omitted.
-- `--model <id>`: Override the configured model when requested. Presets include `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, and `gpt-image-2`.
+- `--model <id>`: Override the configured model when requested. Presets include `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, and `gpt-image-2`.
+- Image 2.6 supports the existing raster generation, editing, and optional streaming workflow. GIF, SVG, markup-guided editing, and `complexity` are not implemented by this client.
 - `--source <name>`: Prefer a configured relay by name; list choices with `--list-sources`.
 - `--stream`: Save streaming partial previews beside the final image; use only when requested.
 - `--partial-images <0..3>`: Number of local previews in streaming mode; defaults to `1`.

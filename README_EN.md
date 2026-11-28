@@ -32,7 +32,7 @@ Relay Imagegen is a Codex Skill for generating and editing images through an Ope
 
 It is designed for relay-first image workflows that are easy to reuse and trace:
 
-- Support for `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, and `gpt-image-2`
+- Support for `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, Image 2.5, and Image 2
 - Dedicated local configuration for one or more relay URLs, API keys, and models
 - Ordered failover across enabled relays for transport errors, HTTP 429, and 5xx responses
 - Saved and reusable prompts via `prompts/*.txt`
@@ -129,6 +129,8 @@ generated/test-YYYYMMDD-HHMMSS-2k.meta.json
 Open `configure.pyw` from the Skill root, or run the setup command above. The GUI can add, remove, enable, disable, and reorder relay sources; later runs use them automatically without opening the GUI again.
 
 The local config is stored at the Skill root and is ignored by Git. Manual editing is normally unnecessary.
+
+If a relay offers Image 2.6, select Image 2.6 Flare or Sunburst for that source in the configuration window. Existing source models are not changed automatically. Regular image generation, editing, and optional streaming are supported; GIF, SVG, markup-guided edits, and the `complexity` parameter are not yet implemented.
 
 The older single-source config remains compatible. The GUI writes a multi-source config roughly like this:
 
