@@ -32,7 +32,7 @@ Relay Imagegen 是一个 Codex Skill，用于通过兼容 OpenAI 接口的中转
 
 它的目标是让中转站出图流程尽可能简单、可复用、可追溯：
 
-- 支持使用 `gpt-image-2.5-flare`、`gpt-image-2.5-sunburst` 和 `gpt-image-2`
+- 支持使用 `gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`、Image 2.5 和 Image 2
 - 通过独立配置保存一个或多个生图中转站地址、密钥和模型
 - 多个中转站按 GUI 中的顺序尝试；连接、429、5xx 等故障可自动切换到下一个源
 - 推荐使用 `prompts/*.txt` 保存和复用提示词
@@ -141,6 +141,8 @@ generated/test-YYYYMMDD-HHMMSS-2k.meta.json
 在 Skill 根目录双击 `configure.pyw`，或按上面的命令打开配置窗口。界面可以添加、删除、启用、停用和调整多个 Relay 源的顺序；之后生图会自动使用，无需再次打开 GUI。
 
 本地配置保存在 Skill 根目录的 `config.json`，不会包含在仓库中。通常不需要手动编辑。
+
+如果中转站已开通 Image 2.6，可在配置窗口中为对应的源选择 Image 2.6 Flare 或 Sunburst；已有源的模型不会自动更改。当前支持这两个模型的常规图片生成、编辑和可选流式输出；2.6 的 GIF、SVG、标注引导编辑和 `complexity` 参数尚未接入。
 
 旧的单源配置仍然兼容。多源配置由 GUI 自动保存，结构大致如下：
 

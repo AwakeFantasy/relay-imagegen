@@ -24,9 +24,11 @@ CODEX_CONFIG = CODEX_HOME / "config.toml"
 CODEX_AUTH = CODEX_HOME / "auth.json"
 DEFAULT_MODEL = "gpt-image-2.5-flare"
 MODEL_PRESETS = {
-    "Flare（推荐）": "gpt-image-2.5-flare",
-    "Sunburst": "gpt-image-2.5-sunburst",
-    "Image 2（兼容）": "gpt-image-2",
+    "Image 2.6 Flare": "gpt-image-2.6-flare",
+    "Image 2.6 Sunburst": "gpt-image-2.6-sunburst",
+    "Image 2.5 Flare": "gpt-image-2.5-flare",
+    "Image 2.5 Sunburst": "gpt-image-2.5-sunburst",
+    "Image 2": "gpt-image-2",
 }
 
 
@@ -516,7 +518,7 @@ def open_gui() -> int:
         load_selected()
     else:
         name_var.set("relay-1")
-        model_label.set(MODEL_PRESETS.get(DEFAULT_MODEL, list(MODEL_PRESETS)[0]))
+        model_label.set(preset_by_model[DEFAULT_MODEL])
     window.mainloop()
     return 0
 
